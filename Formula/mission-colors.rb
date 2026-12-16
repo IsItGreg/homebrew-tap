@@ -5,6 +5,11 @@ class MissionColors < Formula
   sha256 "09795ef8b36eb37ef41b4ff81b6fe97d191e4c1bd9ac708a0e9b675a4ee2235b"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/IsItGreg/homebrew-tap/releases/download/v1.0.0"
+    sha256 cellar: :any_skip_relocation, all: "436195a23a603cb73f0d67e020cdd5514875877b089209a002849ba3968971e0"
+  end
+
   depends_on macos: :sonoma
 
   def install
