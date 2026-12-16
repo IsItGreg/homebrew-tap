@@ -11,16 +11,20 @@ class MissionColors < Formula
     system "./scripts/build.sh"
     libexec.install "build/Mission Colors.app"
 
+    bin.mkpath
     (bin/"mission-colors").write <<~SH
       #!/bin/sh
-      app="#{opt_libexec}/Mission Colors.app"
-      case "$1" in
+      set -eu
+      launcher="$(/bin/realpath "$0")"
+      app="$(/usr/bin/dirname "$launcher")/../libexec/Mission Colors.app"
+      case "${1:-}" in
         --version) exec /usr/bin/plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist" ;;
         --reveal) exec /usr/bin/open -R "$app" ;;
         "") exec /usr/bin/open "$app" ;;
         *) echo "Usage: mission-colors [--version | --reveal]" >&2; exit 1 ;;
       esac
     SH
+    (bin/"mission-colors").chmod 0755
   end
 
   def caveats
